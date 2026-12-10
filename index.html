@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#4f46e5" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <meta name="apple-mobile-web-app-title" content="وقتي" />
@@ -25,24 +26,27 @@
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{color-scheme:light dark}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .app{max-width:560px;margin:0 auto}
 button{font-family:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
 /* Hero */
 .hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#db2777);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 20px;border-radius:0 0 26px 26px;box-shadow:0 12px 28px rgba(79,70,229,.25)}
 .hero h1{margin:0;font-size:1.3rem;font-weight:800}
 .hero p{margin:3px 0 0;font-size:.82rem;opacity:.9}
 .date-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;background:rgba(255,255,255,.16);border-radius:16px;padding:6px}
-.date-nav button{border:none;background:rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:12px;font-size:1.1rem;font-weight:800}
+.date-nav button,.calbtn{border:none;background:rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:12px;font-size:1.1rem;font-weight:800;position:relative;display:grid;place-items:center}
 .date-nav button:disabled{opacity:.35}
+.calbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.grp{display:flex;gap:6px}
 .date-label{text-align:center;font-weight:800;font-size:.9rem;line-height:1.3}
 .date-label small{display:block;font-weight:600;opacity:.85;font-size:.72rem}
 .date-label button{all:unset;cursor:pointer;display:block}
 .day-meta{display:flex;justify-content:space-between;font-size:.76rem;font-weight:600;margin:12px 2px 6px}
-.day-bar{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;display:flex;flex-direction:row-reverse}
+.day-bar{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;display:flex}
 .day-bar>div{height:100%}
 
 .main{padding:14px}
@@ -54,15 +58,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card-title{margin:0 0 12px;font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:5px}
-.field input,.field select{width:100%;padding:11px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--soft);color:var(--text);font:inherit;font-size:.92rem}
-.field input:focus,.field select:focus{border-color:var(--primary)}
+.field label,.lbl{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--soft);color:var(--text);font:inherit;font-size:.92rem}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
 .banner{margin-top:12px;padding:11px 14px;border-radius:16px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:.9rem;display:flex;justify-content:space-between}
 .banner.warn{background:var(--warn-soft);color:var(--warn)}
+.note{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:.8rem;font-weight:700;line-height:1.7}
+.err{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-size:.84rem;font-weight:700;line-height:1.7}
+.okmsg{padding:11px 13px;border-radius:14px;background:var(--ok-soft);color:var(--ok);font-size:.84rem;font-weight:700;line-height:1.7}
+.warnmsg{padding:11px 13px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:.84rem;font-weight:700;line-height:1.8;margin-bottom:8px}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips.tight{margin-bottom:0}
 .chip{border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700}
 .chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.sub{margin:14px 0 6px}
 
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .act{border:2px solid transparent;border-radius:16px;padding:11px 6px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.78rem;font-weight:700;transition:transform .15s}
@@ -75,26 +86,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .dbtn{border:none;background:var(--danger-soft);color:var(--danger);border-radius:10px;padding:6px 10px;font-size:.76rem;font-weight:700}
 
 .item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:16px;background:var(--soft);border-right:5px solid var(--primary);margin-bottom:10px}
+.item.bad{outline:2px solid var(--danger)}
 .item-main{display:flex;align-items:center;gap:10px;min-width:0}
 .item-emoji{font-size:1.3rem;width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex-shrink:0}
 .item-title{font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
 .item-sub{font-size:.76rem;color:var(--muted);margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.red{background:var(--danger-soft);color:var(--danger)}
+.tag.green{background:var(--ok-soft);color:var(--ok)}
 .badge{background:var(--primary-soft);color:var(--primary);padding:4px 9px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}
 .side{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.logtxt{font-size:.74rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 
 .group-title{font-size:.78rem;font-weight:800;color:var(--muted);margin:14px 2px 8px}
 .group-title.late{color:var(--danger)}
-.task{padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--border);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.task{padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--border);margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .task.done{background:var(--ok-soft);border-color:var(--ok-border)}
 .task.done .t-name{text-decoration:line-through;color:var(--ok)}
 .task.late{border-color:var(--danger)}
 .task-l{display:flex;gap:10px;align-items:flex-start;min-width:0}
-.task-l input{width:22px;height:22px;accent-color:#10b981;margin-top:2px;flex-shrink:0}
+.task-l input,.hab input{width:22px;height:22px;accent-color:#10b981;margin-top:2px;flex-shrink:0}
 .t-name{font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
 .t-meta{font-size:.76rem;color:var(--muted);margin-top:4px}
 .prog{height:10px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:8px}
 .prog>div{height:100%;background:linear-gradient(90deg,#10b981,#0ea5e9);transition:width .25s}
 
+.hab{padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--border);margin-bottom:10px}
+.hab.done{background:var(--ok-soft);border-color:var(--ok-border)}
+.hab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hab-l{display:flex;gap:10px;align-items:flex-start;min-width:0;font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--border)}
+.dot.on{background:#10b981}
+.moods{display:flex;gap:8px;flex-wrap:wrap}
+.mood{border:2px solid transparent;background:var(--soft);color:var(--text);border-radius:14px;padding:8px 12px;font-size:.8rem;font-weight:800;display:flex;gap:6px;align-items:center}
+.mood.on{border-color:var(--primary);background:var(--primary-soft)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tile{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:12px}
+.tile b{display:block;font-size:1.05rem;margin-bottom:2px}
+.tile span{font-size:.72rem;color:var(--muted);font-weight:700}
 .donut-wrap{display:flex;align-items:center;gap:16px;margin-bottom:18px}
 .donut{width:130px;height:130px;border-radius:50%;flex-shrink:0;position:relative}
 .donut::after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}
@@ -105,14 +138,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .srow-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:5px;gap:8px}
 .track{height:9px;background:var(--border);border-radius:999px;overflow:hidden}
 .track>div{height:100%;border-radius:999px}
+.wk{display:flex;gap:6px;align-items:flex-end;height:150px}
+.wkc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;background:none;border:none;color:var(--text);font-size:.66rem;font-weight:700;padding:0}
+.wkb{width:100%;border-radius:8px 8px 4px 4px;background:var(--primary);opacity:.55;min-height:3px}
+.wkc.cur .wkb{opacity:1}
 .empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:.86rem;line-height:1.7}
 
-.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
-.nav-inner{display:contents}
-.nb{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--muted);font-size:.7rem;font-weight:700;position:relative}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:50}
+.nb{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;color:var(--muted);font-size:.66rem;font-weight:700;position:relative}
 .nb .i{font-size:1.2rem}
 .nb.active{color:var(--primary)}
-.nbadge{position:absolute;top:0;left:20%;background:#ec4899;color:#fff;font-size:.64rem;padding:1px 6px;border-radius:999px;font-weight:800}
+.nbadge{position:absolute;top:0;left:14%;background:#ec4899;color:#fff;font-size:.62rem;padding:1px 6px;border-radius:999px;font-weight:800}
 
 .toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:.84rem;font-weight:700;z-index:100;transition:transform .25s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
@@ -125,14 +161,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="app">
   <header class="hero">
     <h1>⏳ أين ذهب وقتي؟</h1>
-    <p>سجّل يومك بوضوح وخطّط لمهامك القادمة</p>
+    <p>سجّل يومك بوضوح وخطّط لمهامك وعاداتك</p>
 
     <div class="date-nav">
       <button id="prevDay" aria-label="اليوم السابق">›</button>
       <div class="date-label">
         <button id="dateLabelBtn" aria-label="العودة إلى اليوم"><span id="dateMain"></span><small id="dateSub"></small></button>
       </div>
-      <button id="nextDay" aria-label="اليوم التالي">‹</button>
+      <div class="grp">
+        <label class="calbtn" aria-label="اختيار تاريخ">📆<input type="date" id="jumpDate" /></label>
+        <button id="nextDay" aria-label="اليوم التالي">‹</button>
+      </div>
     </div>
 
     <div class="day-meta">
@@ -146,12 +185,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <!-- إضافة وقت -->
     <section id="page-add" class="page active">
       <div class="card">
-        <h2 class="card-title">🕒 الفترة الزمنية</h2>
+        <h2 class="card-title">🕒 الفترة الزمنية <small id="addDayTag" style="font-weight:700;color:var(--muted);font-size:.76rem"></small></h2>
         <div class="grid2">
-          <div class="field"><label for="startTime">من الساعة</label><input type="time" id="startTime" value="09:00" /></div>
-          <div class="field"><label for="endTime">إلى الساعة</label><input type="time" id="endTime" value="10:30" /></div>
+          <div class="field"><label for="startTime">من الساعة</label><input type="time" id="startTime" /></div>
+          <div class="field"><label for="endTime">إلى الساعة</label><input type="time" id="endTime" /></div>
         </div>
-        <div class="banner" id="durBanner"><span>المدة:</span><span id="durTxt"></span></div>
+        <div class="chips tight" style="margin-top:10px">
+          <button type="button" class="chip" id="startFromLast">↩ ابدأ من نهاية آخر فترة</button>
+          <button type="button" class="chip" id="endNow">⏱ النهاية = الآن</button>
+        </div>
+        <div class="banner" id="durBanner"><span>المدة:</span><span id="durTxt">—</span></div>
+        <div class="note" id="splitNote" hidden></div>
       </div>
 
       <div class="card">
@@ -161,6 +205,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <label for="customInput">اسم النشاط</label>
           <input type="text" id="customInput" maxlength="40" placeholder="مثال: قراءة، تسوق، زيارة..." />
         </div>
+
+        <div class="lbl sub">التصنيف</div>
+        <div class="chips tight" id="catChips"></div>
+
+        <div class="lbl sub">شعورك (اختياري)</div>
+        <div class="chips tight" id="moodChips"></div>
+
+        <div class="field" style="margin-top:12px">
+          <label for="noteInput">ملاحظة (اختياري)</label>
+          <input type="text" id="noteInput" maxlength="120" placeholder="مثال: اجتماع طويل، مذاكرة الفصل الثالث..." />
+        </div>
+
+        <div class="err" id="addErr" role="alert" hidden></div>
         <button class="btn" id="saveBtn">💾 حفظ في جدول اليوم</button>
       </div>
     </section>
@@ -171,19 +228,58 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <div class="card-title">
           <span>📋 جدول اليوم</span>
           <div class="tools">
-            <button class="sbtn" id="csvBtn">CSV</button>
+            <button class="sbtn" id="csvBtn">CSV اليوم</button>
             <button class="dbtn" id="clearBtn">تفريغ</button>
           </div>
         </div>
         <div id="timeline"></div>
       </div>
+
+      <div class="card">
+        <h2 class="card-title">🔍 سلامة البيانات</h2>
+        <div id="audit"></div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">💾 نسخة احتياطية</h2>
         <div class="tools">
           <button class="sbtn" id="backupBtn">تصدير كل البيانات</button>
           <button class="sbtn" id="restoreBtn">استيراد نسخة</button>
+          <button class="sbtn" id="csvAllBtn">CSV كل الأيام</button>
         </div>
         <input type="file" id="restoreFile" accept="application/json,.json" hidden />
+        <div style="margin-top:14px"><button class="dbtn" id="resetBtn">🗑 حذف كل البيانات</button></div>
+      </div>
+    </section>
+
+    <!-- العادات والتأمل -->
+    <section id="page-habits" class="page">
+      <div class="card">
+        <div class="card-title"><span>🌱 عادات اليوم</span><span id="habCnt" style="font-size:.8rem;color:var(--muted)"></span></div>
+        <div class="prog" style="margin:0 0 14px"><div id="habBar" style="width:0"></div></div>
+        <div id="habList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">➕ إضافة عادة</h2>
+        <div class="field">
+          <label for="habInput">اسم العادة</label>
+          <input type="text" id="habInput" maxlength="50" placeholder="مثال: شرب 2 لتر ماء" />
+        </div>
+        <button class="btn" id="addHabBtn" style="margin-top:10px">إضافة العادة</button>
+        <div class="lbl sub">اقتراحات سريعة</div>
+        <div class="chips tight" id="habSuggest"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📝 تأمل اليوم</h2>
+        <div class="lbl">مزاجك العام</div>
+        <div class="moods" id="reflMoods" style="margin-bottom:12px"></div>
+        <div class="field">
+          <label for="reflText">ماذا حدث اليوم؟ وما الذي تتعلمه منه؟</label>
+          <textarea id="reflText" maxlength="400" placeholder="اكتب بضعة أسطر..."></textarea>
+        </div>
+        <button class="btn" id="reflSave" style="margin-top:10px">حفظ التأمل</button>
       </div>
     </section>
 
@@ -204,10 +300,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <div class="field"><label for="taskDate">التاريخ</label><input type="date" id="taskDate" /></div>
           <div class="field"><label for="taskDay">اليوم</label><input type="text" id="taskDay" readonly /></div>
         </div>
-        <div class="grid2">
-          <div class="field"><label for="taskStart">من الساعة</label><input type="time" id="taskStart" value="16:00" /></div>
-          <div class="field"><label for="taskEnd">إلى الساعة</label><input type="time" id="taskEnd" value="17:00" /></div>
+        <div class="grid2" style="margin-bottom:10px">
+          <div class="field"><label for="taskStart">من الساعة (اختياري)</label><input type="time" id="taskStart" /></div>
+          <div class="field"><label for="taskEnd">إلى الساعة (اختياري)</label><input type="time" id="taskEnd" /></div>
         </div>
+        <div class="grid2">
+          <div class="field"><label for="taskPrio">الأولوية</label>
+            <select id="taskPrio"><option>عالية</option><option selected>متوسطة</option><option>منخفضة</option></select></div>
+          <div class="field"><label for="taskCat">التصنيف</label><select id="taskCat"></select></div>
+        </div>
+        <div class="note" id="taskSplitNote" hidden></div>
+        <div class="err" id="taskErr" role="alert" hidden></div>
         <button class="btn" id="addTaskBtn">➕ إضافة المهمة</button>
       </div>
 
@@ -233,13 +336,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <!-- الإحصائيات -->
     <section id="page-stats" class="page">
       <div class="card">
-        <h2 class="card-title">📊 توزيع وقتك</h2>
+        <h2 class="card-title">📊 ملخص</h2>
         <div class="chips" id="rangeChips">
           <button class="chip on" data-range="day">اليوم المعروض</button>
           <button class="chip" data-range="week">آخر 7 أيام</button>
           <button class="chip" data-range="all">الكل</button>
         </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="chips" id="groupChips">
+          <button class="chip on" data-group="act">حسب النشاط</button>
+          <button class="chip" data-group="cat">حسب التصنيف</button>
+        </div>
         <div id="stats"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">📅 آخر 7 أيام</h2>
+        <div class="wk" id="weekChart"></div>
       </div>
     </section>
   </main>
@@ -247,8 +359,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <nav class="nav" aria-label="التنقل">
     <button class="nb active" data-page="page-add"><span class="i">⏱️</span><span>إضافة وقت</span></button>
     <button class="nb" data-page="page-log"><span class="i">📅</span><span>الجدول</span></button>
+    <button class="nb" data-page="page-habits"><span class="i">🌱</span><span>عادات</span></button>
     <button class="nb" data-page="page-tasks"><span class="i">✅</span><span>المهام</span><span class="nbadge" id="badge" hidden>0</span></button>
-    <button class="nb" data-page="page-stats"><span class="i">📈</span><span>الإحصائيات</span></button>
+    <button class="nb" data-page="page-stats"><span class="i">📈</span><span>إحصائيات</span></button>
   </nav>
 </div>
 
@@ -256,34 +369,59 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 (() => {
   'use strict';
 
-  const ACTIVITIES = [
-    { id:'social',   label:'سوشيال ميديا', emoji:'📱', color:'#ec4899' },
-    { id:'youtube',  label:'يوتيوب / فيديو', emoji:'▶️', color:'#ef4444' },
-    { id:'study',    label:'دراسة / عمل',   emoji:'💻', color:'#6366f1' },
-    { id:'sleep',    label:'نوم وراحة',     emoji:'😴', color:'#8b5cf6' },
-    { id:'games',    label:'ألعاب',         emoji:'🎮', color:'#10b981' },
-    { id:'transport',label:'مواصلات',       emoji:'🚌', color:'#f59e0b' },
-    { id:'food',     label:'طعام',          emoji:'🍽️', color:'#f97316' },
-    { id:'sport',    label:'رياضة',         emoji:'🏃', color:'#0ea5e9' },
-    { id:'other',    label:'أخرى',          emoji:'✨', color:'#14b8a6' }
-  ];
+  /* ================= الثوابت ================= */
   const DAY = 1440;
+  const ACTIVITIES = [
+    { id:'social',   label:'سوشيال ميديا',   emoji:'📱', color:'#ec4899', cat:'راحة' },
+    { id:'youtube',  label:'يوتيوب / فيديو', emoji:'▶️', color:'#ef4444', cat:'راحة' },
+    { id:'study',    label:'دراسة / عمل',    emoji:'💻', color:'#6366f1', cat:'عمل' },
+    { id:'sleep',    label:'نوم وراحة',      emoji:'😴', color:'#8b5cf6', cat:'راحة' },
+    { id:'games',    label:'ألعاب',          emoji:'🎮', color:'#10b981', cat:'راحة' },
+    { id:'transport',label:'مواصلات',        emoji:'🚌', color:'#f59e0b', cat:'شخصي' },
+    { id:'food',     label:'طعام',           emoji:'🍽️', color:'#f97316', cat:'شخصي' },
+    { id:'sport',    label:'رياضة',          emoji:'🏃', color:'#0ea5e9', cat:'صحة' },
+    { id:'other',    label:'أخرى',           emoji:'✨', color:'#14b8a6', cat:'شخصي' }
+  ];
+  const CATS = [
+    { id:'عمل',   emoji:'💼', color:'#6366f1' },
+    { id:'تعلم',  emoji:'📚', color:'#0ea5e9' },
+    { id:'صحة',   emoji:'💪', color:'#10b981' },
+    { id:'شخصي',  emoji:'🏠', color:'#f59e0b' },
+    { id:'راحة',  emoji:'🛋️', color:'#ec4899' }
+  ];
+  const MOODS = [
+    { id:'ممتاز', emoji:'🤩' }, { id:'جيد', emoji:'🙂' }, { id:'عادي', emoji:'😐' }, { id:'مرهق', emoji:'😫' }
+  ];
+  const PRIOS = ['عالية', 'متوسطة', 'منخفضة'];
+  const SUGGESTED_HABITS = ['شرب 2 لتر ماء', 'قراءة 20 دقيقة', 'مشي أو رياضة 30 دقيقة', 'تخطيط مهام الغد', 'النوم قبل منتصف الليل'];
+
   const K_LOGS = 'wtmg_logs_v2', K_TASKS = 'wtmg_tasks_v2';
+  const K_HABITS = 'wtmg_habits_v3', K_CHECKS = 'wtmg_checks_v3', K_REFL = 'wtmg_refl_v3';
   const $ = id => document.getElementById(id);
 
-  /* ---------- أدوات ---------- */
+  /* ================= أدوات ================= */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pad = n => String(n).padStart(2, '0');
-  const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; // تاريخ محلي (بدون خطأ UTC)
+  const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const fromIso = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
   const addDays = (iso, n) => { const d = fromIso(iso); d.setDate(d.getDate()+n); return isoDate(d); };
   const todayIso = () => isoDate(new Date());
   const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+  const minToStr = m => `${pad(Math.floor(m/60)%24)}:${pad(m%60)}`;
   const diffMin = (a,b) => { let d = toMin(b)-toMin(a); if (d <= 0) d += DAY; return d; };
   const fmtDur = m => { const h = Math.floor(m/60), r = m%60; return h&&r ? `${h} س و ${r} د` : h ? `${h} ساعة` : `${r} دقيقة`; };
   const fmtTime = t => { const [h,m] = t.split(':').map(Number); return `${h%12||12}:${pad(m)} ${h<12?'ص':'م'}`; };
   const dayName = iso => fromIso(iso).toLocaleDateString('ar-EG', { weekday:'long' });
+  const dayShort = iso => fromIso(iso).toLocaleDateString('ar-EG', { weekday:'short' });
   const fullDate = iso => fromIso(iso).toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' });
+  const tsOf = (iso, min) => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d, 0, min).getTime(); };
+  let _u = 0;
+  const uid = () => Date.now() * 1000 + (_u++ % 1000);
+  const catObj = id => CATS.find(c => c.id === id);
+  const moodObj = id => MOODS.find(m => m.id === id);
+  const okT = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+  const okD = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const endMin = t => toMin(t) === 0 ? DAY : toMin(t);   // 00:00 كنهاية = منتصف الليل
 
   function load(key, fallback) {
     try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; }
@@ -291,40 +429,154 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   function store(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch { toast('تعذّر الحفظ، قد تكون مساحة التخزين ممتلئة'); }
   }
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 
   let toastTimer;
   function toast(msg) {
     const t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
   }
+  function setMsg(id, msg) { const e = $(id); e.textContent = msg || ''; e.hidden = !msg; }
 
-  /* ---------- الحالة ---------- */
-  let logs = load(K_LOGS, null);     // { 'YYYY-MM-DD': [entries] }
-  let tasks = load(K_TASKS, null);   // [tasks]
+  /* ================= الحالة ================= */
+  let logs = load(K_LOGS, null);
+  let tasks = load(K_TASKS, null);
+  let habits = load(K_HABITS, []);
+  let checks = load(K_CHECKS, {});
+  let refl = load(K_REFL, {});
 
-  // ترحيل البيانات من النسخة القديمة
-  if (!logs) {
+  if (!isObj(logs)) {
     logs = {};
     const old = load('wtmg_logs_v1', []);
     if (Array.isArray(old) && old.length) logs[todayIso()] = old;
   }
-  if (!tasks) tasks = load('wtmg_tasks_v1', []);
+  if (!Array.isArray(tasks)) tasks = load('wtmg_tasks_v1', []);
   if (!Array.isArray(tasks)) tasks = [];
+  if (!Array.isArray(habits)) habits = [];
+  if (!isObj(checks)) checks = {};
+  if (!isObj(refl)) refl = {};
 
   let viewDate = todayIso();
   let selected = ACTIVITIES[0];
-  let taskFilter = 'all';
-  let statsRange = 'day';
+  let selCat = ACTIVITIES[0].cat, catTouched = false;
+  let selMood = '';
+  let taskFilter = 'all', statsRange = 'day', statsGroup = 'act';
+  let reflMood = '';
+  let A = { future: new Set(), overlap: new Set(), futureList: [], over: [] };
 
-  const dayLogs = () => logs[viewDate] || [];
-  const persist = () => { store(K_LOGS, logs); store(K_TASKS, tasks); renderAll(); };
+  /* ---------- تنظيف البيانات وتقسيم ما يعبر منتصف الليل ---------- */
+  function normalize() {
+    const out = {};
+    const put = (d, s, m, base, gid, part) => {
+      (out[d] = out[d] || []).push({ ...base, start: minToStr(s), end: minToStr(s + m), minutes: m, gid, part });
+    };
+    for (const [d, arr] of Object.entries(logs)) {
+      if (!okD(d) || !Array.isArray(arr)) continue;
+      for (const raw of arr) {
+        if (!raw || !okT(raw.start)) continue;
+        const m = Math.round(Number(raw.minutes));
+        if (!(m >= 1 && m <= DAY)) continue;
+        const base = {
+          id: Number(raw.id) || uid(),
+          title: String(raw.title || 'نشاط').slice(0, 80),
+          emoji: String(raw.emoji || '✨').slice(0, 8),
+          color: /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : '#6366f1',
+          cat: catObj(raw.cat) ? raw.cat : undefined,
+          mood: moodObj(raw.mood) ? raw.mood : undefined,
+          note: raw.note ? String(raw.note).slice(0, 120) : undefined
+        };
+        const s = toMin(raw.start);
+        if (s + m > DAY) {
+          const first = DAY - s, gid = raw.gid || uid();
+          put(d, s, first, base, gid, 1);
+          put(addDays(d, 1), 0, m - first, { ...base, id: uid() }, gid, 2);
+        } else {
+          put(d, s, m, base, raw.gid || undefined, raw.part || undefined);
+        }
+      }
+    }
+    for (const d of Object.keys(out)) out[d].sort((a,b) => toMin(a.start) - toMin(b.start));
+    logs = out;
 
-  /* ---------- الهيدر ---------- */
+    const tout = [];
+    for (const raw of tasks) {
+      if (!raw || !okD(raw.date) || !raw.title) continue;
+      const t = {
+        id: Number(raw.id) || uid(),
+        title: String(raw.title).slice(0, 120),
+        date: raw.date,
+        start: okT(raw.start) ? raw.start : '',
+        end: okT(raw.end) ? raw.end : '',
+        done: !!raw.done,
+        prio: PRIOS.includes(raw.prio) ? raw.prio : 'متوسطة',
+        cat: catObj(raw.cat) ? raw.cat : 'شخصي',
+        gid: raw.gid || undefined
+      };
+      if (t.start && t.end && endMin(t.end) < toMin(t.start)) {
+        const gid = t.gid || uid();
+        tout.push({ ...t, end: '00:00', gid });
+        tout.push({ ...t, id: uid(), date: addDays(t.date, 1), start: '00:00', gid });
+      } else tout.push(t);
+    }
+    tasks = tout;
+
+    habits = habits.filter(h => h && h.id && h.name).map(h => ({ id: String(h.id).slice(0, 40), name: String(h.name).slice(0, 50) }));
+    const cout = {};
+    for (const [d, v] of Object.entries(checks)) {
+      if (!okD(d) || !isObj(v)) continue;
+      const o = {}; for (const [k, val] of Object.entries(v)) if (val === true) o[k] = true;
+      if (Object.keys(o).length) cout[d] = o;
+    }
+    checks = cout;
+    const rout = {};
+    for (const [d, v] of Object.entries(refl)) {
+      if (!okD(d) || !isObj(v)) continue;
+      const mood = moodObj(v.mood) ? v.mood : '', text = String(v.text || '').slice(0, 400);
+      if (mood || text) rout[d] = { mood, text };
+    }
+    refl = rout;
+  }
+
+  function saveAll() {
+    store(K_LOGS, logs); store(K_TASKS, tasks); store(K_HABITS, habits); store(K_CHECKS, checks); store(K_REFL, refl);
+  }
+  const persist = () => { saveAll(); renderAll(); };
+
+  const dayLogs = (d = viewDate) => logs[d] || [];
+  const sortDay = d => { if (logs[d]) logs[d].sort((a,b) => toMin(a.start) - toMin(b.start)); };
+
+  /* ---------- فحص البيانات ---------- */
+  function analyze() {
+    const now = Date.now();
+    const r = { future: new Set(), overlap: new Set(), futureList: [], over: [] };
+    for (const [d, arr] of Object.entries(logs)) {
+      let tot = 0;
+      arr.forEach((a, i) => {
+        tot += a.minutes;
+        const s = toMin(a.start);
+        if (tsOf(d, s + a.minutes) > now) { r.future.add(a.id); r.futureList.push({ date: d, id: a.id }); }
+        for (let j = i + 1; j < arr.length; j++) {
+          const b = arr[j], bs = toMin(b.start);
+          if (s < bs + b.minutes && bs < s + a.minutes) { r.overlap.add(a.id); r.overlap.add(b.id); }
+        }
+      });
+      if (tot > DAY) r.over.push(d);
+    }
+    return r;
+  }
+
+  function findOverlap(date, startMin, minutes) {
+    return dayLogs(date).find(l => { const s = toMin(l.start); return s < startMin + minutes && startMin < s + l.minutes; });
+  }
+
+  /* ================= الهيدر ================= */
   function renderHeader() {
     const t = todayIso();
     $('dateMain').textContent = viewDate === t ? 'اليوم' : viewDate === addDays(t,-1) ? 'أمس' : dayName(viewDate);
     $('dateSub').textContent = fullDate(viewDate);
     $('nextDay').disabled = viewDate >= t;
+    $('jumpDate').max = t; $('jumpDate').value = viewDate;
+    $('addDayTag').textContent = 'اليوم المعروض: ' + (viewDate === t ? 'اليوم' : dayName(viewDate));
 
     const items = dayLogs();
     const total = items.reduce((s,i) => s + i.minutes, 0);
@@ -340,22 +592,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     });
   }
 
-  /* ---------- إضافة وقت ---------- */
-  // يحوّل الفترة إلى مقاطع داخل اليوم (تقسيم الفترة التي تعبر منتصف الليل)
-  function segments(start, minutes) {
-    const s = toMin(start), e = s + minutes;
-    return e <= DAY ? [[s, e]] : [[s, DAY], [0, e - DAY]];
-  }
-  function overlaps(start, minutes) {
-    const mine = segments(start, minutes);
-    return dayLogs().some(l => segments(l.start, l.minutes).some(([a,b]) => mine.some(([c,d]) => c < b && a < d)));
+  /* ================= إضافة وقت ================= */
+  function plan(date, startMin, minutes) {
+    const first = Math.min(minutes, DAY - startMin);
+    const parts = [{ date, start: startMin, minutes: first }];
+    if (first < minutes) parts.push({ date: addDays(date, 1), start: 0, minutes: minutes - first });
+    return parts;
   }
 
   function updateDuration() {
-    const m = diffMin($('startTime').value || '00:00', $('endTime').value || '00:00');
-    const same = $('startTime').value === $('endTime').value;
-    $('durTxt').textContent = same ? '24 ساعة (البداية = النهاية)' : fmtDur(m);
-    $('durBanner').classList.toggle('warn', same);
+    const s = $('startTime').value, e = $('endTime').value;
+    const note = $('splitNote'); note.hidden = true;
+    const banner = $('durBanner');
+    if (!s || !e) { $('durTxt').textContent = '—'; banner.classList.remove('warn'); return; }
+    if (s === e) { $('durTxt').textContent = 'البداية = النهاية'; banner.classList.add('warn'); return; }
+    banner.classList.remove('warn');
+    const m = diffMin(s, e);
+    $('durTxt').textContent = fmtDur(m);
+    const parts = plan(viewDate, toMin(s), m);
+    if (parts.length > 1) {
+      note.hidden = false;
+      note.textContent = `⚠ هذه الفترة تعبر منتصف الليل، فسيتم تقسيمها تلقائيًا: ${fmtDur(parts[0].minutes)} في ${dayName(parts[0].date)} + ${fmtDur(parts[1].minutes)} في ${dayName(parts[1].date)}.`;
+    }
   }
 
   function renderActs() {
@@ -367,69 +625,135 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       b.innerHTML = `<span class="e">${a.emoji}</span><span>${a.label}</span>`;
       b.onclick = () => {
         selected = a;
+        if (!catTouched) selCat = a.cat;
         $('customWrap').style.display = a.id === 'other' ? 'block' : 'none';
         if (a.id === 'other') $('customInput').focus();
-        renderActs();
+        renderActs(); renderCatChips();
       };
       g.appendChild(b);
     });
   }
+  function renderCatChips() {
+    $('catChips').innerHTML = CATS.map(c => `<button type="button" class="chip ${selCat === c.id ? 'on' : ''}" data-cat="${c.id}">${c.emoji} ${c.id}</button>`).join('');
+  }
+  function renderMoodChips() {
+    $('moodChips').innerHTML = MOODS.map(m => `<button type="button" class="chip ${selMood === m.id ? 'on' : ''}" data-mood="${m.id}">${m.emoji} ${m.id}</button>`).join('');
+  }
+  $('catChips').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; selCat = b.dataset.cat; catTouched = true; renderCatChips(); };
+  $('moodChips').onclick = e => { const b = e.target.closest('[data-mood]'); if (!b) return; selMood = selMood === b.dataset.mood ? '' : b.dataset.mood; renderMoodChips(); };
+
+  $('startFromLast').onclick = () => {
+    const arr = dayLogs();
+    if (!arr.length) return toast('لا توجد فترات مسجّلة في هذا اليوم');
+    const last = arr.reduce((a, b) => (toMin(b.start) + b.minutes > toMin(a.start) + a.minutes ? b : a));
+    const endM = toMin(last.start) + last.minutes;
+    if (endM >= DAY) return toast('آخر فترة تنتهي عند منتصف الليل');
+    $('startTime').value = minToStr(endM); updateDuration();
+  };
+  $('endNow').onclick = () => {
+    if (viewDate !== todayIso()) return toast('زر «الآن» متاح لليوم الحالي فقط');
+    const n = new Date(); $('endTime').value = `${pad(n.getHours())}:${pad(n.getMinutes())}`; updateDuration();
+  };
 
   $('saveBtn').onclick = () => {
+    setMsg('addErr', '');
     const start = $('startTime').value, end = $('endTime').value;
-    if (!start || !end) return toast('اختر وقت البداية والنهاية');
-    if (start === end && !confirm('البداية تساوي النهاية، سيُسجَّل 24 ساعة كاملة. متابعة؟')) return;
+    if (!start || !end) return setMsg('addErr', 'اختر وقت البداية ووقت النهاية أولًا.');
+    if (start === end) return setMsg('addErr', 'وقت البداية والنهاية متطابقان — حدّد مدة فعلية.');
 
     let title = selected.label;
     if (selected.id === 'other') {
       title = $('customInput').value.trim();
-      if (!title) return toast('اكتب اسم النشاط أولاً');
+      if (!title) return setMsg('addErr', 'اكتب اسم النشاط أولًا.');
     }
-    const minutes = diffMin(start, end);
-    if (overlaps(start, minutes) && !confirm('هذه الفترة تتداخل مع فترة مسجّلة سابقاً. هل تريد حفظها رغم ذلك؟')) return;
+    const sm = toMin(start), minutes = diffMin(start, end);
 
-    (logs[viewDate] = logs[viewDate] || []).push({
-      id: Date.now(), start, end, minutes, title, emoji: selected.emoji, color: selected.color
+    if (tsOf(viewDate, sm + minutes) > Date.now())
+      return setMsg('addErr', 'هذه الفترة لم تنتهِ بعد، ولا يمكن تسجيل وقت لم يحدث. سجّلها بعد انتهائها (للتخطيط استخدم تبويب المهام).');
+
+    const parts = plan(viewDate, sm, minutes);
+    for (const p of parts) {
+      const c = findOverlap(p.date, p.start, p.minutes);
+      if (c) return setMsg('addErr', `تتداخل مع «${c.title}» (${fmtTime(c.start)} ← ${fmtTime(c.end)}) يوم ${dayName(p.date)} ${fullDate(p.date)}. عدّل الوقت أو احذف الفترة القديمة أولًا.`);
+    }
+
+    const gid = parts.length > 1 ? uid() : undefined;
+    const note = $('noteInput').value.trim();
+    parts.forEach((p, i) => {
+      const e = {
+        id: uid(), start: minToStr(p.start), end: minToStr(p.start + p.minutes), minutes: p.minutes,
+        title, emoji: selected.emoji, color: selected.color, cat: selCat,
+        mood: selMood || undefined, note: note || undefined
+      };
+      if (gid) { e.gid = gid; e.part = i + 1; }
+      (logs[p.date] = logs[p.date] || []).push(e);
+      sortDay(p.date);
     });
-    logs[viewDate].sort((a,b) => toMin(a.start) - toMin(b.start));
 
-    // يبدأ الإدخال التالي من حيث انتهت هذه الفترة
-    $('startTime').value = end;
-    $('endTime').value = `${pad((toMin(end) + 60) % DAY / 60 | 0)}:${pad(toMin(end) % 60)}`;
-    $('customInput').value = '';
+    // تجهيز الإدخال التالي: البداية من نهاية هذه الفترة فقط، والنهاية تُترك فارغة عمدًا
+    $('startTime').value = parts.length > 1 ? '' : minToStr(sm + minutes);
+    $('endTime').value = '';
+    $('customInput').value = ''; $('noteInput').value = '';
+    selMood = ''; renderMoodChips();
     updateDuration();
     persist();
-    toast('تم الحفظ ✔');
+    toast(parts.length > 1
+      ? `تم التقسيم: ${fmtDur(parts[0].minutes)} في ${dayName(parts[0].date)} + ${fmtDur(parts[1].minutes)} في ${dayName(parts[1].date)}`
+      : 'تم الحفظ ✔');
   };
 
-  /* ---------- الجدول ---------- */
+  /* ================= الجدول ================= */
   function renderTimeline() {
     const el = $('timeline'), items = dayLogs();
     if (!items.length) {
       el.innerHTML = '<div class="empty">لا توجد فترات مسجّلة في هذا اليوم.<br>ابدأ من تبويب «إضافة وقت».</div>';
       return;
     }
-    el.innerHTML = items.map(i => `
-      <div class="item" style="border-right-color:${i.color}">
+    el.innerHTML = items.map(i => {
+      const tags = [];
+      const c = catObj(i.cat); if (c) tags.push(`<span class="tag">${c.emoji} ${c.id}</span>`);
+      const m = moodObj(i.mood); if (m) tags.push(`<span class="tag green">${m.emoji} ${m.id}</span>`);
+      if (i.gid && i.part === 1) tags.push('<span class="tag warn">تكملتها في اليوم التالي</span>');
+      if (i.gid && i.part === 2) tags.push('<span class="tag warn">تكملة من اليوم السابق</span>');
+      if (A.future.has(i.id)) tags.push('<span class="tag red">مستقبلية</span>');
+      if (A.overlap.has(i.id)) tags.push('<span class="tag red">متداخلة</span>');
+      const bad = A.future.has(i.id) || A.overlap.has(i.id);
+      return `
+      <div class="item ${bad ? 'bad' : ''}" style="border-right-color:${i.color}">
         <div class="item-main">
-          <div class="item-emoji">${i.emoji}</div>
-          <div>
+          <div class="item-emoji">${esc(i.emoji)}</div>
+          <div style="min-width:0">
             <div class="item-title">${esc(i.title)}</div>
             <div class="item-sub">${fmtTime(i.start)} ← ${fmtTime(i.end)}</div>
+            ${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}
+            ${i.note ? `<div class="logtxt">📝 ${esc(i.note)}</div>` : ''}
           </div>
         </div>
         <div class="side">
           <span class="badge">${fmtDur(i.minutes)}</span>
           <button class="dbtn" data-del-log="${i.id}" aria-label="حذف">🗑</button>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
+  }
+
+  function removeLog(date, id) {
+    logs[date] = (logs[date] || []).filter(x => x.id !== id);
+    if (!logs[date].length) delete logs[date];
   }
 
   $('timeline').onclick = e => {
     const b = e.target.closest('[data-del-log]'); if (!b) return;
     const id = Number(b.dataset.delLog);
-    logs[viewDate] = dayLogs().filter(x => x.id !== id);
-    if (!logs[viewDate].length) delete logs[viewDate];
+    const entry = dayLogs().find(x => x.id === id); if (!entry) return;
+    removeLog(viewDate, id);
+    if (entry.gid) {
+      for (const [d, arr] of Object.entries(logs)) {
+        const sib = arr.find(x => x.gid === entry.gid && x.id !== id);
+        if (sib && confirm('هذه الفترة جزء من فترة عبرت منتصف الليل. هل تريد حذف الجزء الآخر منها أيضًا؟')) removeLog(d, sib.id);
+        if (sib) break;
+      }
+    }
     persist(); toast('تم حذف الفترة');
   };
 
@@ -439,22 +763,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     delete logs[viewDate]; persist(); toast('تم تفريغ اليوم');
   };
 
+  function renderAudit() {
+    const el = $('audit'), msgs = [];
+    if (A.futureList.length) msgs.push(`<div class="warnmsg">⚠ يوجد ${A.futureList.length} فترة مسجّلة في المستقبل (لم تحدث بعد) وهي تدخل في الإحصائيات. يُفضَّل حذفها.</div>`);
+    if (A.overlap.size) msgs.push(`<div class="warnmsg">⚠ يوجد ${A.overlap.size} فترة متداخلة مع فترات أخرى (تظهر بإطار أحمر في الجدول). احذف المكرر يدويًا.</div>`);
+    if (A.over.length) msgs.push(`<div class="warnmsg">⚠ مجموع الوقت المسجّل تجاوز 24 ساعة في: ${A.over.map(d => fullDate(d)).join('، ')}.</div>`);
+    if (!msgs.length) { el.innerHTML = '<div class="okmsg">✔ كل البيانات سليمة: لا فترات مستقبلية ولا متداخلة.</div>'; return; }
+    el.innerHTML = msgs.join('') + (A.futureList.length ? '<button class="dbtn" id="delFuture">حذف الفترات المستقبلية</button>' : '');
+    const b = $('delFuture');
+    if (b) b.onclick = () => {
+      if (!confirm(`سيتم حذف ${A.futureList.length} فترة مستقبلية. متابعة؟`)) return;
+      A.futureList.forEach(f => removeLog(f.date, f.id));
+      persist(); toast('تم حذف الفترات المستقبلية');
+    };
+  }
+
+  /* ---------- تصدير / نسخ احتياطي ---------- */
   function download(name, text, type) {
     const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement('a'); a.href = url; a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 500);
   }
-  const csvCell = v => `"${String(v).replace(/"/g, '""')}"`;
-
+  const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  function csvRows(dates) {
+    const rows = [['التاريخ','النشاط','التصنيف','من','إلى','المدة بالدقائق','الشعور','ملاحظة']];
+    dates.forEach(d => dayLogs(d).forEach(l => rows.push([d, l.title, l.cat || '', l.start, l.end, l.minutes, l.mood || '', l.note || ''])));
+    return rows.length > 1 ? '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\n') : null;
+  }
   $('csvBtn').onclick = () => {
-    if (!dayLogs().length) return toast('لا توجد بيانات للتصدير');
-    const rows = [['التاريخ','النشاط','من','إلى','المدة بالدقائق']];
-    dayLogs().forEach(l => rows.push([viewDate, l.title, l.start, l.end, l.minutes]));
-    download(`time-${viewDate}.csv`, '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv;charset=utf-8');
+    const c = csvRows([viewDate]); if (!c) return toast('لا توجد بيانات للتصدير');
+    download(`time-${viewDate}.csv`, c, 'text/csv;charset=utf-8');
   };
-
+  $('csvAllBtn').onclick = () => {
+    const c = csvRows(Object.keys(logs).sort()); if (!c) return toast('لا توجد بيانات للتصدير');
+    download(`time-all-${todayIso()}.csv`, c, 'text/csv;charset=utf-8');
+  };
   $('backupBtn').onclick = () => {
-    download(`time-backup-${todayIso()}.json`, JSON.stringify({ v: 2, logs, tasks }, null, 2), 'application/json');
+    download(`time-backup-${todayIso()}.json`, JSON.stringify({ v: 3, logs, tasks, habits, checks, refl }, null, 2), 'application/json');
   };
   $('restoreBtn').onclick = () => $('restoreFile').click();
   $('restoreFile').onchange = async e => {
@@ -462,27 +807,142 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     if (!f) return;
     try {
       const data = JSON.parse(await f.text());
-      if (!data || typeof data.logs !== 'object' || !Array.isArray(data.tasks)) throw 0;
+      if (!isObj(data) || !isObj(data.logs) || !Array.isArray(data.tasks)) throw 0;
       if (!confirm('سيتم استبدال بياناتك الحالية بالنسخة المستوردة. متابعة؟')) return;
-      logs = data.logs; tasks = data.tasks; persist(); toast('تم الاستيراد ✔');
+      logs = data.logs; tasks = data.tasks;
+      habits = Array.isArray(data.habits) ? data.habits : [];
+      checks = isObj(data.checks) ? data.checks : {};
+      refl = isObj(data.refl) ? data.refl : {};
+      normalize(); persist(); renderRefl(); toast('تم الاستيراد ✔');
     } catch { toast('ملف غير صالح'); }
   };
+  $('resetBtn').onclick = () => {
+    if (!confirm('سيتم حذف كل بياناتك نهائيًا (الأوقات والمهام والعادات والتأمل). متابعة؟')) return;
+    if (!confirm('تأكيد أخير: لا يمكن التراجع عن هذا الحذف. هل أنت متأكد؟')) return;
+    logs = {}; tasks = []; habits = []; checks = {}; refl = {};
+    persist(); renderRefl(); toast('تم حذف كل البيانات');
+  };
 
-  /* ---------- المهام ---------- */
+  /* ================= العادات والتأمل ================= */
+  const checked = (d, id) => !!(checks[d] && checks[d][id]);
+  function streak(id) {
+    let d = todayIso(), n = 0;
+    if (!checked(d, id)) d = addDays(d, -1);
+    while (checked(d, id) && n < 1000) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  function renderHabits() {
+    const el = $('habList');
+    const day = checks[viewDate] || {};
+    const done = habits.filter(h => day[h.id]).length;
+    $('habCnt').textContent = habits.length ? `${done} / ${habits.length}` : '';
+    $('habBar').style.width = (habits.length ? Math.round(done / habits.length * 100) : 0) + '%';
+
+    if (!habits.length) el.innerHTML = '<div class="empty">لا توجد عادات بعد. أضف عادتك الأولى أو اختر من الاقتراحات بالأسفل.</div>';
+    else {
+      const days7 = [...Array(7)].map((_, i) => addDays(viewDate, i - 6));
+      el.innerHTML = habits.map(h => {
+        const st = streak(h.id);
+        return `
+        <div class="hab ${day[h.id] ? 'done' : ''}">
+          <div class="hab-top">
+            <label class="hab-l"><input type="checkbox" data-hab="${esc(h.id)}" ${day[h.id] ? 'checked' : ''} /> <span>${esc(h.name)}</span></label>
+            <div class="side">
+              ${st ? `<span class="tag warn">🔥 ${st}</span>` : ''}
+              <button class="dbtn" data-del-hab="${esc(h.id)}" aria-label="حذف العادة">🗑</button>
+            </div>
+          </div>
+          <div class="dots" aria-hidden="true">${days7.map(d => `<span class="dot ${checked(d, h.id) ? 'on' : ''}" title="${esc(dayShort(d))}"></span>`).join('')}</div>
+        </div>`;
+      }).join('');
+    }
+    const have = new Set(habits.map(h => h.name));
+    const sug = SUGGESTED_HABITS.filter(s => !have.has(s));
+    $('habSuggest').innerHTML = sug.length
+      ? sug.map(s => `<button type="button" class="chip" data-sug="${esc(s)}">+ ${esc(s)}</button>`).join('')
+      : '<span style="font-size:.8rem;color:var(--muted)">أضفت كل الاقتراحات.</span>';
+  }
+
+  $('habList').onchange = e => {
+    const c = e.target.closest('[data-hab]'); if (!c) return;
+    const id = c.dataset.hab;
+    const day = checks[viewDate] = checks[viewDate] || {};
+    if (c.checked) day[id] = true; else delete day[id];
+    if (!Object.keys(day).length) delete checks[viewDate];
+    persist();
+  };
+  $('habList').onclick = e => {
+    const b = e.target.closest('[data-del-hab]'); if (!b) return;
+    const id = b.dataset.delHab, h = habits.find(x => x.id === id);
+    if (!h || !confirm(`حذف العادة «${h.name}» وكل سجلّها؟`)) return;
+    habits = habits.filter(x => x.id !== id);
+    for (const d of Object.keys(checks)) { delete checks[d][id]; if (!Object.keys(checks[d]).length) delete checks[d]; }
+    persist();
+  };
+  function addHabit(name) {
+    name = name.trim(); if (!name) return toast('اكتب اسم العادة');
+    if (habits.some(h => h.name === name)) return toast('هذه العادة موجودة بالفعل');
+    habits.push({ id: 'h' + uid(), name: name.slice(0, 50) });
+    persist(); toast('تمت إضافة العادة ✔');
+  }
+  $('addHabBtn').onclick = () => { addHabit($('habInput').value); $('habInput').value = ''; };
+  $('habSuggest').onclick = e => { const b = e.target.closest('[data-sug]'); if (b) addHabit(b.dataset.sug); };
+
+  function renderRefl() {
+    const r = refl[viewDate] || { mood: '', text: '' };
+    reflMood = r.mood || '';
+    $('reflText').value = r.text || '';
+    drawReflMoods();
+  }
+  function drawReflMoods() {
+    $('reflMoods').innerHTML = MOODS.map(m => `<button type="button" class="mood ${reflMood === m.id ? 'on' : ''}" data-rm="${m.id}">${m.emoji} ${m.id}</button>`).join('');
+  }
+  $('reflMoods').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; reflMood = reflMood === b.dataset.rm ? '' : b.dataset.rm; drawReflMoods(); };
+  $('reflSave').onclick = () => {
+    const text = $('reflText').value.trim();
+    if (!reflMood && !text) delete refl[viewDate]; else refl[viewDate] = { mood: reflMood, text };
+    persist(); toast('تم حفظ التأمل ✔');
+  };
+
+  /* ================= المهام ================= */
   const tDate = $('taskDate');
+  $('taskCat').innerHTML = CATS.map(c => `<option value="${c.id}">${c.emoji} ${c.id}</option>`).join('');
+  $('taskCat').value = 'شخصي';
+
   function syncTaskDay() { $('taskDay').value = tDate.value ? dayName(tDate.value) : ''; }
-  function setOffset(n) { tDate.value = addDays(todayIso(), n); syncTaskDay(); }
+  function setOffset(n) { tDate.value = addDays(todayIso(), n); syncTaskDay(); updateTaskSplit(); }
+  function updateTaskSplit() {
+    const s = $('taskStart').value, e = $('taskEnd').value, n = $('taskSplitNote');
+    if (s && e && s !== e && endMin(e) < toMin(s) && tDate.value) {
+      n.hidden = false;
+      n.textContent = `⚠ هذه المهمة تعبر منتصف الليل، فستُقسَّم إلى مهمتين: من ${fmtTime(s)} حتى منتصف الليل في ${dayName(tDate.value)}، ثم من 12:00 ص حتى ${fmtTime(e)} في ${dayName(addDays(tDate.value, 1))}.`;
+    } else n.hidden = true;
+  }
 
   document.querySelectorAll('[data-offset]').forEach(b => b.onclick = () => setOffset(Number(b.dataset.offset)));
-  tDate.onchange = syncTaskDay;
+  tDate.onchange = () => { syncTaskDay(); updateTaskSplit(); };
+  $('taskStart').onchange = $('taskEnd').onchange = updateTaskSplit;
 
   $('addTaskBtn').onclick = () => {
+    setMsg('taskErr', '');
     const title = $('taskTitle').value.trim(), date = tDate.value;
     const start = $('taskStart').value, end = $('taskEnd').value;
-    if (!title || !date) return toast('اكتب اسم المهمة واختر التاريخ');
-    tasks.push({ id: Date.now(), title, date, start, end, done: false });
-    $('taskTitle').value = '';
-    persist(); toast('تمت إضافة المهمة ✔');
+    if (!title || !date) return setMsg('taskErr', 'اكتب اسم المهمة واختر التاريخ.');
+    if ((start && !end) || (!start && end)) return setMsg('taskErr', 'حدّد وقت البداية والنهاية معًا، أو اتركهما فارغين.');
+    if (start && start === end) return setMsg('taskErr', 'وقت البداية والنهاية متطابقان.');
+    const base = { title, done: false, prio: $('taskPrio').value, cat: $('taskCat').value };
+    if (start && endMin(end) < toMin(start)) {
+      const gid = uid();
+      tasks.push({ ...base, id: uid(), date, start, end: '00:00', gid });
+      tasks.push({ ...base, id: uid(), date: addDays(date, 1), start: '00:00', end, gid });
+      toast('تم تقسيم المهمة على اليومين ✔');
+    } else {
+      tasks.push({ ...base, id: uid(), date, start, end });
+      toast('تمت إضافة المهمة ✔');
+    }
+    $('taskTitle').value = ''; $('taskStart').value = ''; $('taskEnd').value = ''; updateTaskSplit();
+    persist();
   };
 
   $('taskFilters').onclick = e => {
@@ -491,7 +951,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     document.querySelectorAll('#taskFilters .chip').forEach(c => c.classList.toggle('on', c === b));
     renderTasks();
   };
-
   $('clearDoneBtn').onclick = () => {
     if (!tasks.some(t => t.done)) return toast('لا توجد مهام مكتملة');
     tasks = tasks.filter(t => !t.done); persist();
@@ -512,40 +971,50 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     $('cntTxt').textContent = `${done} / ${total}`;
     $('progBar').style.width = pct + '%';
 
-    const pending = total - done;
-    $('badge').hidden = !pending; $('badge').textContent = pending;
-
     const today = todayIso();
-    let list = tasks.filter(t => taskFilter === 'all' || (taskFilter === 'done' ? t.done : !t.done));
+    const due = tasks.filter(t => !t.done && t.date <= today).length;
+    $('badge').hidden = !due; $('badge').textContent = due;
+
+    const list = tasks.filter(t => taskFilter === 'all' || (taskFilter === 'done' ? t.done : !t.done));
     const el = $('tasks');
     if (!list.length) { el.innerHTML = '<div class="empty">لا توجد مهام هنا.</div>'; return; }
 
-    list.sort((a,b) => (a.date + (a.start||'')).localeCompare(b.date + (b.start||'')));
+    list.sort((a,b) => (a.date + (a.start||'99')).localeCompare(b.date + (b.start||'99')) || PRIOS.indexOf(a.prio) - PRIOS.indexOf(b.prio));
     const order = ['متأخرة','اليوم','غداً','لاحقاً','مكتملة'];
     let html = '';
     order.forEach(g => {
       const items = list.filter(t => taskGroup(t, today) === g);
       if (!items.length) return;
       html += `<div class="group-title ${g === 'متأخرة' ? 'late' : ''}">${g} (${items.length})</div>`;
-      html += items.map(t => `
+      html += items.map(t => {
+        const c = catObj(t.cat);
+        const pcls = t.prio === 'عالية' ? 'red' : t.prio === 'متوسطة' ? 'warn' : 'green';
+        return `
         <div class="task ${t.done ? 'done' : ''} ${g === 'متأخرة' ? 'late' : ''}">
           <div class="task-l">
             <input type="checkbox" data-toggle="${t.id}" ${t.done ? 'checked' : ''} aria-label="إكمال المهمة" />
             <div>
               <div class="t-name">${esc(t.title)}</div>
               <div class="t-meta">📅 ${dayName(t.date)} ${fullDate(t.date)}</div>
-              <div class="t-meta">🕒 ${t.start ? fmtTime(t.start) : '--'} ← ${t.end ? fmtTime(t.end) : '--'}</div>
+              ${t.start ? `<div class="t-meta">🕒 ${fmtTime(t.start)} ← ${fmtTime(t.end)}</div>` : ''}
+              <div class="tags"><span class="tag ${pcls}">${esc(t.prio)}</span>${c ? `<span class="tag">${c.emoji} ${c.id}</span>` : ''}${t.gid ? '<span class="tag warn">مقسّمة على يومين</span>' : ''}</div>
             </div>
           </div>
           <button class="dbtn" data-del-task="${t.id}" aria-label="حذف">🗑</button>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     });
     el.innerHTML = html;
   }
 
   $('tasks').onclick = e => {
     const del = e.target.closest('[data-del-task]');
-    if (del) { tasks = tasks.filter(t => t.id !== Number(del.dataset.delTask)); persist(); }
+    if (!del) return;
+    const id = Number(del.dataset.delTask), t = tasks.find(x => x.id === id);
+    tasks = tasks.filter(x => x.id !== id);
+    if (t && t.gid && tasks.some(x => x.gid === t.gid) && confirm('هذه المهمة مقسّمة على يومين. هل تريد حذف الجزء الآخر أيضًا؟'))
+      tasks = tasks.filter(x => x.gid !== t.gid);
+    persist();
   };
   $('tasks').onchange = e => {
     const c = e.target.closest('[data-toggle]'); if (!c) return;
@@ -554,87 +1023,143 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     persist();
   };
 
-  /* ---------- الإحصائيات ---------- */
+  /* ================= الإحصائيات ================= */
   $('rangeChips').onclick = e => {
     const b = e.target.closest('[data-range]'); if (!b) return;
     statsRange = b.dataset.range;
     document.querySelectorAll('#rangeChips .chip').forEach(c => c.classList.toggle('on', c === b));
     renderStats();
   };
+  $('groupChips').onclick = e => {
+    const b = e.target.closest('[data-group]'); if (!b) return;
+    statsGroup = b.dataset.group;
+    document.querySelectorAll('#groupChips .chip').forEach(c => c.classList.toggle('on', c === b));
+    renderStats();
+  };
 
-  function rangeEntries() {
-    if (statsRange === 'day') return dayLogs();
-    const from = statsRange === 'week' ? addDays(todayIso(), -6) : '0000-00-00';
-    return Object.keys(logs).filter(d => d >= from).flatMap(d => logs[d]);
+  function dayList(range) {
+    const t = todayIso();
+    if (range === 'day') return [viewDate];
+    if (range === 'week') return [...Array(7)].map((_, i) => addDays(t, i - 6));
+    const keys = [...Object.keys(logs), ...Object.keys(checks), ...Object.keys(refl), ...tasks.map(x => x.date)].filter(d => d <= t).sort();
+    if (!keys.length) return [t];
+    const list = []; let d = keys[0];
+    while (d <= t && list.length < 400) { list.push(d); d = addDays(d, 1); }
+    return list;
   }
+  const catOf = l => l.cat || (ACTIVITIES.find(a => a.label === l.title) || {}).cat || 'غير مصنّف';
 
   function renderStats() {
-    const el = $('stats'), items = rangeEntries();
-    if (!items.length) { el.innerHTML = '<div class="empty">أضف بعض الفترات لتظهر الإحصائيات.</div>'; return; }
+    const days = dayList(statsRange), set = new Set(days);
+    const items = days.flatMap(d => dayLogs(d));
+    const total = items.reduce((s, l) => s + l.minutes, 0);
 
-    const map = {};
-    items.forEach(l => {
-      const m = map[l.title] || (map[l.title] = { mins: 0, color: l.color, emoji: l.emoji });
-      m.mins += l.minutes;
-    });
-    const total = items.reduce((s,l) => s + l.minutes, 0);
-    const sorted = Object.entries(map).sort((a,b) => b[1].mins - a[1].mins);
+    const tk = tasks.filter(t => set.has(t.date)), tdone = tk.filter(t => t.done).length;
+    const ids = new Set(habits.map(h => h.id));
+    let hdone = 0;
+    days.forEach(d => { for (const k of Object.keys(checks[d] || {})) if (ids.has(k)) hdone++; });
+    const htotal = habits.length * days.length;
+    const mc = {};
+    items.forEach(l => { if (l.mood) mc[l.mood] = (mc[l.mood] || 0) + 1; });
+    days.forEach(d => { const r = refl[d]; if (r && r.mood) mc[r.mood] = (mc[r.mood] || 0) + 1; });
+    const topMood = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
 
-    let acc = 0;
-    const stops = sorted.map(([, v]) => {
-      const from = acc / total * 100; acc += v.mins;
-      return `${v.color} ${from}% ${acc / total * 100}%`;
-    }).join(',');
+    $('tiles').innerHTML = `
+      <div class="tile"><b>${total ? fmtDur(total) : '—'}</b><span>وقت مسجّل</span></div>
+      <div class="tile"><b>${tk.length ? `${tdone} / ${tk.length}` : '—'}</b><span>مهام منجزة</span></div>
+      <div class="tile"><b>${htotal ? Math.round(hdone / htotal * 100) + '%' : '—'}</b><span>التزام بالعادات</span></div>
+      <div class="tile"><b>${topMood ? `${moodObj(topMood[0]).emoji} ${topMood[0]}` : '—'}</b><span>المزاج الغالب</span></div>`;
 
-    const [topName, top] = sorted[0];
-    const topPct = Math.round(top.mins / total * 100);
-
-    el.innerHTML = `
-      <div class="donut-wrap">
-        <div class="donut" style="background:conic-gradient(${stops})">
-          <div class="donut-c"><div>${fmtDur(total)}<small>إجمالي المسجّل</small></div></div>
+    const el = $('stats');
+    if (!items.length) { el.innerHTML = '<div class="empty">لا توجد فترات مسجّلة في هذه المدة.</div>'; }
+    else {
+      const map = {};
+      items.forEach(l => {
+        let key, color, emoji;
+        if (statsGroup === 'cat') { key = catOf(l); const c = catObj(key); color = c ? c.color : '#94a3b8'; emoji = c ? c.emoji : '❔'; }
+        else { key = l.title; color = l.color; emoji = l.emoji; }
+        const m = map[key] || (map[key] = { mins: 0, color, emoji });
+        m.mins += l.minutes;
+      });
+      const sorted = Object.entries(map).sort((a, b) => b[1].mins - a[1].mins);
+      let acc = 0;
+      const stops = sorted.map(([, v]) => { const from = acc / total * 100; acc += v.mins; return `${v.color} ${from}% ${acc / total * 100}%`; }).join(',');
+      const [topName, top] = sorted[0];
+      el.innerHTML = `
+        <div class="donut-wrap">
+          <div class="donut" style="background:conic-gradient(${stops})">
+            <div class="donut-c"><div>${fmtDur(total)}<small>إجمالي المسجّل</small></div></div>
+          </div>
+          <div class="insight">أكثر شيء أخذ وقتك:<br><strong>${esc(top.emoji)} ${esc(topName)}</strong><br>${fmtDur(top.mins)} (${Math.round(top.mins / total * 100)}%)</div>
         </div>
-        <div class="insight">أكثر شيء أخذ وقتك:<br><strong>${top.emoji} ${esc(topName)}</strong><br>${fmtDur(top.mins)} (${topPct}%)</div>
-      </div>
-      ${sorted.map(([name, v]) => {
-        const p = Math.round(v.mins / total * 100);
-        return `<div class="srow">
-          <div class="srow-top"><span>${v.emoji} ${esc(name)}</span><span>${fmtDur(v.mins)} (${p}%)</span></div>
-          <div class="track"><div style="width:${p}%;background:${v.color}"></div></div>
-        </div>`;
-      }).join('')}`;
-  }
+        ${sorted.map(([name, v]) => {
+          const p = Math.round(v.mins / total * 100);
+          return `<div class="srow">
+            <div class="srow-top"><span>${esc(v.emoji)} ${esc(name)}</span><span>${fmtDur(v.mins)} (${p}%)</span></div>
+            <div class="track"><div style="width:${p}%;background:${v.color}"></div></div>
+          </div>`;
+        }).join('')}`;
+    }
 
-  /* ---------- التنقل ---------- */
+    // آخر 7 أيام
+    const d7 = [...Array(7)].map((_, i) => addDays(todayIso(), i - 6));
+    const tot7 = d7.map(d => dayLogs(d).reduce((s, l) => s + l.minutes, 0));
+    const mx = Math.max(60, ...tot7);
+    $('weekChart').innerHTML = d7.map((d, i) => `
+      <button class="wkc ${d === viewDate ? 'cur' : ''}" data-day="${d}" aria-label="${esc(dayName(d))}">
+        <span>${tot7[i] ? (tot7[i] / 60).toFixed(1) + ' س' : ''}</span>
+        <div class="wkb" style="height:${Math.round(tot7[i] / mx * 100)}%"></div>
+        <span>${esc(dayShort(d))}</span>
+      </button>`).join('');
+  }
+  $('weekChart').onclick = e => { const b = e.target.closest('[data-day]'); if (b) goDay(b.dataset.day); };
+
+  /* ================= التنقل ================= */
   document.querySelectorAll('.nb').forEach(b => b.onclick = () => {
     document.querySelectorAll('.nb').forEach(x => x.classList.toggle('active', x === b));
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === b.dataset.page));
     window.scrollTo({ top: 0 });
   });
 
-  $('prevDay').onclick = () => { viewDate = addDays(viewDate, -1); renderAll(); };
-  $('nextDay').onclick = () => { if (viewDate < todayIso()) { viewDate = addDays(viewDate, 1); renderAll(); } };
-  $('dateLabelBtn').onclick = () => { viewDate = todayIso(); renderAll(); };
+  function goDay(d) {
+    const t = todayIso();
+    if (!okD(d)) return;
+    viewDate = d > t ? t : d;
+    renderAll(); renderRefl(); updateDuration();
+  }
+  $('prevDay').onclick = () => goDay(addDays(viewDate, -1));
+  $('nextDay').onclick = () => { if (viewDate < todayIso()) goDay(addDays(viewDate, 1)); };
+  $('dateLabelBtn').onclick = () => goDay(todayIso());
+  $('jumpDate').onchange = e => { if (e.target.value) goDay(e.target.value); };
 
   $('startTime').onchange = $('endTime').onchange = updateDuration;
 
-  function renderAll() { renderHeader(); renderTimeline(); renderTasks(); renderStats(); }
+  function renderAll() {
+    A = analyze();
+    renderHeader(); renderTimeline(); renderAudit(); renderHabits(); renderTasks(); renderStats();
+  }
 
-  /* ---------- تشغيل ---------- */
-  renderActs();
+  /* ================= تشغيل ================= */
+  normalize();
+  saveAll();
+  renderActs(); renderCatChips(); renderMoodChips();
   updateDuration();
   setOffset(1);
-  renderAll();
+  renderAll(); renderRefl();
+
   // تحديث التاريخ لو مرّ منتصف الليل والتطبيق مفتوح
   let lastToday = todayIso();
   setInterval(() => {
     const t = todayIso();
-    if (t !== lastToday) { if (viewDate === lastToday) viewDate = t; lastToday = t; renderAll(); }
+    if (t !== lastToday) { if (viewDate === lastToday) viewDate = t; lastToday = t; renderAll(); renderRefl(); }
+    else { A = analyze(); renderAudit(); }
   }, 60000);
 })();
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
